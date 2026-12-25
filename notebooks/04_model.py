@@ -71,3 +71,4 @@ print("Very similar ads:", same)
 
 joblib.dump(rf, "backend/model.joblib", compress=3)
 print("Model MB:", round(os.path.getsize("backend/model.joblib") / 1e6, 1))
+print("Within 10% of actual:", round((res["error_pct"] <= 10).mean() * 100, 1), "%")
